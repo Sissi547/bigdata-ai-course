@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习资料 09 · Python 运算符</title>
+<style>
+:root{
+  --ink:#2C2C2A; --muted:#5F5E5A; --faint:#888780;
+  --line:rgba(44,44,42,.15); --line2:rgba(44,44,42,.3);
+  --blue50:#E6F1FB; --blue600:#185FA5; --blue800:#0C447C;
+  --teal50:#E1F5EE; --teal600:#0F6E56; --teal800:#085041;
+  --amber50:#FAEEDA; --amber600:#854F0B;
+  --red50:#FCEBEB; --red600:#A32D2D;
+  --green50:#EAF3DE; --green600:#3B6D11;
+  --surface:#F6F5F1; --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:#fff;color:var(--ink);font-size:16px;line-height:1.75}
+.deck{max-width:860px;margin:0 auto;padding:24px 20px 90px}
+.slide{display:none;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:13px;letter-spacing:.1em;color:var(--blue600);font-weight:600;margin-bottom:12px}
+h1{font-size:34px;font-weight:700;line-height:1.35;margin-bottom:14px}
+h2{font-size:25px;font-weight:700;margin-bottom:16px}
+.lead{font-size:17px;color:var(--muted);max-width:640px}
+.card{background:#fff;border:.5px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.chip{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;margin:0 6px 8px 0;font-weight:600}
+.meta{font-size:13px;color:var(--faint);margin-top:24px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.big-idea{background:var(--blue50);border-radius:var(--r);padding:20px 24px;font-size:18px;font-weight:600;color:var(--blue800);text-align:center;margin:14px 0}
+.quote{border-left:3px solid var(--blue600);padding:6px 0 6px 16px;color:var(--muted);margin:14px 0;font-size:15px}
+.codeblock{font-family:ui-monospace,Consolas,monospace;font-size:14.5px;background:var(--surface);border-radius:10px;padding:16px 20px;line-height:1.8;overflow-x:auto;white-space:pre;margin:12px 0}
+.codeblock .cm{color:var(--faint)}
+.codeblock .str{color:var(--teal600)}
+.codeblock .kw{color:#534AB7;font-weight:600}
+.codeblock .out{color:var(--faint)}
+.codeblock .out::before{content:"输出 ▸ ";color:var(--amber600);font-family:"PingFang SC",sans-serif;font-size:12px}
+.term{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.term .name{background:var(--blue50);color:var(--blue800);border-radius:8px;padding:8px 12px;font-weight:700;text-align:center;font-size:15px}
+.term .desc{font-size:15px}
+.agenda{display:grid;grid-template-columns:80px 1fr;gap:10px 16px;margin-top:14px}
+.agenda .t{color:var(--blue600);font-weight:700;text-align:right;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{border:.5px solid var(--line);padding:9px 13px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600}
+td code{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--surface);border-radius:6px;padding:2px 7px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);border-top:.5px solid var(--line);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:860px;margin:0 auto;z-index:5}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:9px;height:9px;border-radius:50%;border:none;background:var(--line2);cursor:pointer;padding:0}
+.dots button.on{background:var(--blue600)}
+.btn{border:.5px solid var(--line2);background:#fff;border-radius:8px;padding:8px 18px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.btn:hover{border-color:var(--blue600);color:var(--blue600)}
+.btn.primary{background:var(--blue800);color:#fff;border-color:var(--blue800)}
+.btn.primary:hover{background:var(--blue600);color:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.opt{display:block;width:100%;text-align:left;border:.5px solid var(--line2);background:#fff;border-radius:10px;padding:13px 16px;font-size:15px;cursor:pointer;margin-bottom:10px;font-family:inherit;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--blue600)}
+.opt.correct{background:var(--green50);border-color:var(--green600);color:var(--green600);font-weight:600}
+.opt.wrong{background:var(--red50);border-color:var(--red600);color:var(--red600)}
+.opt:disabled{cursor:default;opacity:.9}
+.explain{display:none;background:var(--surface);border-radius:10px;padding:12px 16px;font-size:14px;color:var(--muted);margin-top:4px}
+.explain.show{display:block}
+.qtag{font-size:12px;color:var(--faint);letter-spacing:.08em;margin-bottom:6px}
+.progress-num{font-size:13px;color:var(--faint)}
+.score-big{font-size:52px;font-weight:700;color:var(--blue800);margin:8px 0}
+.hidden{display:none!important}
+a{color:var(--blue600)}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide active">
+  <div class="kicker">学习资料 09 · 基础补充 · 概念：Python 运算符</div>
+  <h1>Python 运算符：<br>电脑的"计算器键盘"</h1>
+  <p class="lead">加减乘除你早就会用，但 Python 的运算符有几个"反直觉"的规矩——比如除法结果总带小数点、% 不是百分比。这一份把新闻场景里常用的运算符一次讲清。</p>
+  <div class="agenda">
+    <div class="t">0-5 min</div><div>为什么学：算发稿量、平均字数、达标判断</div>
+    <div class="t">5-30 min</div><div>讲解：算术 / 比较 / 逻辑 / 赋值 四类</div>
+    <div class="t">30-40 min</div><div>跟练：编辑部月度统计</div>
+    <div class="t">40-45 min</div><div>测验 4 题 + 小结</div>
+  </div>
+  <p class="meta">依据 Python 官方中文教程 3.1 节（Python 用作计算器）与语言参考"表达式"章 · 方向键翻页</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">为什么学 · 5 分钟</div>
+  <h2>做一次编辑部月度统计</h2>
+  <p class="lead">月底了，主编要几个数字：本月共发几篇、平均每篇多少字、有多少篇达到 800 字的考核线、有几篇是"突发+过千阅读"的重点稿。</p>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><b>要算数</b><p style="font-size:15px;color:var(--muted)">总数、平均数、比率 → 用<b>算术运算符</b></p></div>
+    <div class="card"><b>要判断</b><p style="font-size:15px;color:var(--muted)">是否达标、是否超过 → 用<b>比较运算符</b></p></div>
+    <div class="card"><b>要多条件</b><p style="font-size:15px;color:var(--muted)">既突发又过千 → 用<b>逻辑运算符</b></p></div>
+    <div class="card"><b>要累加</b><p style="font-size:15px;color:var(--muted)">总数一点点加 → 用<b>赋值运算符</b></p></div>
+  </div>
+  <div class="quote">把这四类学会，上面那份月报就是十几行代码的事。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">生活类比 · 3 分钟</div>
+  <h2>运算符 = 厨房里的不同工具</h2>
+  <div class="grid2">
+    <div class="card"><b>算术运算符＝刀和秤</b><p style="font-size:15px;color:var(--muted)">加减乘除、取余、乘方——负责"把数字加工成新的数字"。</p></div>
+    <div class="card"><b>比较运算符＝筛子</b><p style="font-size:15px;color:var(--muted)">不产出数字，只回答"是 / 否"（True / False），用来筛选。</p></div>
+    <div class="card"><b>逻辑运算符＝组合开关</b><p style="font-size:15px;color:var(--muted)">and（都要满足）、or（满足一个即可）、not（反过来）。</p></div>
+    <div class="card"><b>赋值运算符＝贴标签</b><p style="font-size:15px;color:var(--muted)"><code>=</code> 把结果装进变量的盒子；<code>+=</code> 是"在原来的基础上再加"。</p></div>
+  </div>
+  <div class="big-idea">四类工具，各司其职：算数、筛选、组合条件、存结果</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">核心一 · 8 分钟</div>
+  <h2>算术运算符：+ - * / // % **</h2>
+  <table>
+    <tr><th>符号</th><th>含义</th><th>新闻场景例子</th></tr>
+    <tr><td><code>+</code></td><td>加</td><td><code>120 + 80</code> 两篇字数相加</td></tr>
+    <tr><td><code>-</code></td><td>减</td><td><code>1200 - 800</code> 超出考核线多少</td></tr>
+    <tr><td><code>*</code></td><td>乘</td><td><code>30 * 4</code> 每周 30 篇、共 4 周</td></tr>
+    <tr><td><code>/</code></td><td>除（结果<b>总是小数</b>）</td><td><code>9 / 8</code> → <code>1.125</code></td></tr>
+    <tr><td><code>//</code></td><td>整除（丢弃小数部分）</td><td><code>17 // 3</code> → <code>5</code></td></tr>
+    <tr><td><code>%</code></td><td>取余数</td><td><code>17 % 3</code> → <code>2</code>（余 2 篇）</td></tr>
+    <tr><td><code>**</code></td><td>乘方</td><td><code>2 ** 7</code> → <code>128</code></td></tr>
+  </table>
+  <div class="quote">官方原文提醒：<b style="color:var(--ink)">"除法运算（/）总是返回浮点数"</b>——所以 <code>8 / 4</code> 得到的是 <code>2.0</code> 而不是 <code>2</code>。想要整数结果用 <code>//</code>。另外 <code>%</code> 是取余数，不是"百分之"。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">核心二 · 4 分钟</div>
+  <h2>同一批符号，用在文字上意思不同</h2>
+  <div class="codeblock">station = <span class="str">"校园之声"</span>
+<span class="kw">print</span>(station + <span class="str">"广播站"</span>)     <span class="cm"># + 变成"拼接"</span>
+<span class="out">校园之声广播站</span>
+<span class="kw">print</span>(<span class="str">"—"</span> * <span class="kw">20</span>)                <span class="cm"># * 变成"重复"</span>
+<span class="out">————————————————————</span>
+<span class="kw">print</span>(<span class="str">"字数："</span> + <span class="kw">str</span>(<span class="kw">800</span>))     <span class="cm"># 数字要转成文字才能拼</span>
+<span class="out">字数：800</span></div>
+  <div class="quote"><b style="color:var(--ink)">新手高频报错</b>：<code>"字数：" + 800</code> 会报 TypeError——文字和数字不能直接用 + 拼。记住两种解法：用 <code>str(800)</code> 转换，或者直接用 f-string：<code>f"字数：{800}"</code>（第 2 课学过，更推荐）。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">核心三 · 6 分钟</div>
+  <h2>比较运算符：只回答"是 / 否"</h2>
+  <table>
+    <tr><th>符号</th><th>含义</th><th>例子（结果）</th></tr>
+    <tr><td><code>==</code></td><td>等于（两个等号）</td><td><code>800 == 800</code> → <code>True</code></td></tr>
+    <tr><td><code>!=</code></td><td>不等于</td><td><code>800 != 900</code> → <code>True</code></td></tr>
+    <tr><td><code>&gt;</code> <code>&lt;</code></td><td>大于 / 小于</td><td><code>1200 &gt; 800</code> → <code>True</code></td></tr>
+    <tr><td><code>&gt;=</code> <code>&lt;=</code></td><td>大于等于 / 小于等于</td><td><code>800 &gt;= 800</code> → <code>True</code></td></tr>
+  </table>
+  <div class="quote"><b style="color:var(--ink)">最大的坑：<code>=</code> 和 <code>==</code> 是两件事</b>。<code>=</code> 是赋值（把东西装进盒子），<code>==</code> 是比较（问两者是否相等）。写混了程序不会报错，但结果会莫名其妙——这是新手最常见的隐形 bug。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">核心四 · 5 分钟</div>
+  <h2>逻辑运算符：把多个条件组合起来</h2>
+  <div class="codeblock">is_breaking = <span class="kw">True</span>          <span class="cm"># 是否突发</span>
+views = <span class="kw">1500</span>                   <span class="cm"># 阅读量</span>
+
+<span class="kw">print</span>(is_breaking <span class="kw">and</span> views > <span class="kw">1000</span>)   <span class="cm"># 两个都满足？</span>
+<span class="out">True</span>
+<span class="kw">print</span>(is_breaking <span class="kw">or</span> views > <span class="kw">5000</span>)    <span class="cm"># 满足一个就行？</span>
+<span class="out">True</span>
+<span class="kw">print</span>(<span class="kw">not</span> is_breaking)                 <span class="cm"># 反过来</span>
+<span class="out">False</span></div>
+  <div class="quote">读法：<b style="color:var(--ink)">and ＝ 都要成立</b>（更严格，条件更多）；<b style="color:var(--ink)">or ＝ 有一个成立就够</b>（更宽松，结果更多）；<b style="color:var(--ink)">not ＝ 取反</b>。做筛选时，先想清"要严格还是宽松"。</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">核心五 · 4 分钟</div>
+  <h2>赋值运算符与优先级</h2>
+  <div class="codeblock">total = <span class="kw">0</span>
+total += <span class="kw">3</span>        <span class="cm"># 等价于 total = total + 3</span>
+total += <span class="kw">5</span>
+<span class="kw">print</span>(total)
+<span class="out">8</span></div>
+  <div class="grid2">
+    <div class="card">
+      <b>优先级（从高到低）</b>
+      <p style="font-size:14px;color:var(--muted);line-height:1.9"><code>**</code> 乘方 →<br><code>* / // %</code> 乘除 →<br><code>+ -</code> 加减 →<br>比较 → <code>not</code> → <code>and</code> → <code>or</code></p>
+    </div>
+    <div class="card">
+      <b>两个官方提醒</b>
+      <p style="font-size:14px;color:var(--muted)">① <code>**</code> 优先于负号：<code>-3**2</code> 结果是 <b>-9</b>，想要 9 得写 <code>(-3)**2</code><br>② 记不住就<b>加括号</b>——括号永远最优先，而且更好读</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">跟练 · 10 分钟</div>
+  <h2>动手：编辑部月度统计</h2>
+  <div class="codeblock">word_counts = [<span class="kw">750</span>, <span class="kw">1200</span>, <span class="kw">640</span>, <span class="kw">980</span>, <span class="kw">1310</span>]   <span class="cm"># 本月各篇字数</span>
+breaking = [<span class="kw">True</span>, <span class="kw">False</span>, <span class="kw">True</span>, <span class="kw">False</span>, <span class="kw">False</span>]     <span class="cm"># 是否突发</span>
+
+total = <span class="kw">0</span>
+qualified = <span class="kw">0</span>              <span class="cm"># 达标篇数（≥800）</span>
+key_articles = <span class="kw">0</span>          <span class="cm"># 重点稿（突发 且 过千）</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="kw">len</span>(word_counts)):          <span class="cm"># 复习第 3 课循环</span>
+    total += word_counts[i]                  <span class="cm"># 累加字数</span>
+    <span class="kw">if</span> word_counts[i] >= <span class="kw">800</span>:                <span class="cm"># 比较运算符</span>
+        qualified += <span class="kw">1</span>
+    <span class="kw">if</span> breaking[i] <span class="kw">and</span> word_counts[i] > <span class="kw">1000</span>:   <span class="cm"># 逻辑运算符</span>
+        key_articles += <span class="kw">1</span>
+
+<span class="kw">print</span>(<span class="kw">f</span><span class="str">"总字数 {total}，共 {len(word_counts)} 篇"</span>)
+<span class="kw">print</span>(<span class="kw">f"平均每篇 {total / len(word_counts):.1f} 字"</span>)   <span class="cm"># / 结果是小数</span>
+<span class="kw">print</span>(<span class="kw">f"达标 {qualified} 篇，重点稿 {key_articles} 篇"</span>)</div>
+  <div class="grid2" style="margin-top:8px">
+    <div class="card"><b>练习 A</b><p style="font-size:14px;color:var(--muted)">再加一条"未达标篇数"（提示：总数 − 达标数）。</p></div>
+    <div class="card"><b>练习 B</b><p style="font-size:14px;color:var(--muted)">算出达标率（百分比）。提示：<code>qualified / len(word_counts) * 100</code>，再用 <code>:.1f</code> 保留一位小数。</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">常见坑 · 2 分钟</div>
+  <h2>四个高频翻车点</h2>
+  <div class="term"><div class="name">= 与 ==</div><div class="desc">判断相等必须用两个等号；一个等号是赋值。</div></div>
+  <div class="term"><div class="name">除法结果带小数</div><div class="desc"><code>8 / 4</code> 是 <code>2.0</code>。要整数用 <code>//</code>，要保留小数位用 f-string 的 <code>:.2f</code>。</div></div>
+  <div class="term"><div class="name">文字拼数字</div><div class="desc"><code>"共" + 5 + "篇"</code> 会报 TypeError。用 f-string 解决：<code>f"共 {5} 篇"</code>。</div></div>
+  <div class="term"><div class="name">优先级记不清</div><div class="desc">拿不准就加括号，<code>(a + b) * c</code> 永远不会错，也比死记优先级更可读。</div></div>
+</section>
+
+<section class="slide">
+  <div class="kicker">课后练习 · 共 4 题</div>
+  <h2>小测验</h2>
+  <p class="lead">一次一道，选完立刻反馈。</p>
+  <div class="card" style="margin-top:20px;text-align:center;padding:36px">
+    <div class="score-big" style="font-size:40px">4 道题</div>
+    <p style="color:var(--muted);font-size:14px">约 5 分钟</p>
+    <button class="btn primary" style="margin-top:20px;padding:10px 34px" onclick="startQuiz()">开始答题</button>
+  </div>
+</section>
+
+<section class="slide" id="quizSlide">
+  <div class="qtag" id="qTag">课后练习</div>
+  <h2 id="qTitle" style="min-height:64px"></h2>
+  <div id="qOpts"></div>
+  <div class="explain" id="qExplain"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+    <span class="progress-num" id="qProgress"></span>
+    <button class="btn primary hidden" id="qNext" onclick="nextQ()">下一题 →</button>
+  </div>
+</section>
+
+<section class="slide" id="resultSlide">
+  <div class="kicker">本概念完成</div>
+  <h2>你的成绩</h2>
+  <div class="card" style="text-align:center;padding:36px;margin-top:8px">
+    <div class="score-big" id="finalScore">0 / 4</div>
+    <p id="finalMsg" style="color:var(--muted)"></p>
+    <button class="btn" style="margin-top:22px" onclick="startQuiz()">再练一次</button>
+  </div>
+  <div class="card" style="margin-top:16px;background:var(--teal50);border-color:transparent">
+    <p style="font-size:15px"><b>一句话带走：</b><span style="color:var(--teal800)">算术运算符算数（/ 总带小数，// 取整，% 取余）；比较运算符只回 True/False（== 别写成 =）；逻辑运算符组合条件（and 严、or 宽）；赋值运算符用来累加（+=）。拿不准优先级就加括号。</span></p>
+  </div>
+  <p class="meta">官方出处：Python 官方教程「3.1 Python 用作计算器」docs.python.org/zh-cn/3/tutorial/introduction.html · 语言参考「表达式」docs.python.org/zh-cn/3/reference/expressions.html · 返回<a href="index.html">目录页</a></p>
+</section>
+
+</div>
+
+<div class="nav">
+  <button class="btn" id="prevBtn" onclick="move(-1)">← 上一页</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn primary" id="nextBtn" onclick="move(1)">下一页 →</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dotsBox=document.getElementById('dots');
+let cur=0;
+slides.forEach((s,i)=>{const d=document.createElement('button');d.onclick=()=>go(i);dotsBox.appendChild(d);});
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+  [...dotsBox.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===slides.length-1;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function move(d){go(cur+d)}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown')move(1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')move(-1);
+});
+const QUIZ=[
+ {q:'8 / 4 的结果是什么？',
+  opts:['2','2.0','4','报错'],
+  a:1,
+  ex:'官方明确：除法运算（/）总是返回浮点数，所以 8 / 4 得到 2.0。要整数结果用 //，即 8 // 4 得到 2。'},
+ {q:'17 % 3 的结果是什么？',
+  opts:['5.666…','5','2','51'],
+  a:2,
+  ex:'% 是取余数：17 除以 3 商 5 余 2，所以结果是 2。（17 // 3 才是取整得到 5；% 不是"百分之"。）'},
+ {q:'想判断"这篇稿子字数是否达到 800"，应该写哪个？',
+  opts:['word_count = 800','word_count == 800','word_count += 800','word_count % 800'],
+  a:1,
+  ex:'一个等号 = 是赋值，两个等号 == 才是比较。把它们写混不会报错，但逻辑会出错，是新手最常见的隐形 bug。'},
+ {q:'判断"既突发、又超过 1000 阅读量"，用哪个写法最合适？',
+  opts:['is_breaking or views > 1000','is_breaking and views > 1000','not is_breaking','is_breaking + views'],
+  a:1,
+  ex:'and 表示两个条件都要成立（更严格）；or 表示满足一个即可（更宽松）。"既…又…"对应 and。'}
+];
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;go(slides.indexOf(document.getElementById('quizSlide')));renderQ();}
+function renderQ(){
+  answered=false;
+  const q=QUIZ[qi];
+  document.getElementById('qTag').textContent='课后练习 · 第 '+(qi+1)+' 题 / 共 '+QUIZ.length+' 题';
+  document.getElementById('qTitle').textContent=q.q;
+  document.getElementById('qProgress').textContent='当前得分：'+score;
+  document.getElementById('qNext').classList.add('hidden');
+  const ex=document.getElementById('qExplain');
+  ex.classList.remove('show');ex.textContent='';
+  const box=document.getElementById('qOpts');box.innerHTML='';
+  q.opts.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=String.fromCharCode(65+i)+'. '+t;
+    b.onclick=()=>pick(i,b);
+    box.appendChild(b);
+  });
+}
+function pick(i,btn){
+  if(answered)return;
+  answered=true;
+  const q=QUIZ[qi];
+  const opts=[...document.querySelectorAll('#qOpts .opt')];
+  opts.forEach(o=>o.disabled=true);
+  opts[q.a].classList.add('correct');
+  if(i===q.a){score++;}else{btn.classList.add('wrong');}
+  const ex=document.getElementById('qExplain');
+  ex.textContent=(i===q.a?'✔ 答对了！':'✘ 再想想～正确答案是 '+String.fromCharCode(65+q.a)+'。')+' '+q.ex;
+  ex.classList.add('show');
+  document.getElementById('qProgress').textContent='当前得分：'+score;
+  document.getElementById('qNext').classList.remove('hidden');
+}
+function nextQ(){
+  qi++;
+  if(qi<QUIZ.length){renderQ();}
+  else{
+    document.getElementById('finalScore').textContent=score+' / '+QUIZ.length;
+    document.getElementById('finalMsg').textContent=
+      score===4?'满分！运算符你已经过关。':score>=2?'不错！错题页再翻翻。':'把跟练代码敲一遍，运算符很快就熟。';
+    go(slides.indexOf(document.getElementById('resultSlide')));
+  }
+}
+go(0);
+</script>
+</body>
+</html>
